@@ -21,6 +21,23 @@ The agent starts the MCP server itself, so there is no second process to run. Ad
 
 To use another model, copy `.env.example` to `.env` and set `TRIAGE_MODEL` as `provider:model`. For OpenAI, also run `pip install -e ".[openai]"` and set `OPENAI_API_KEY` in `.env`. That file is ignored by Git.
 
+## Repository layout
+
+```
+policies/                  five synthetic policy documents
+src/triage_agent/
+  graph.py                 the workflow
+  prompts.py               prompts for the three LLM steps
+  rules.py                 required-information rules and grounding checks
+  schemas.py               categories, actions and output format
+  mcp_server.py            MCP server with the search_policy tool
+  policy_client.py         MCP client used by the workflow
+  retrieval.py             keyword search over the policies
+  cli.py                   the triage command
+tests/                     automated tests
+docs/                      test execution results
+```
+
 ## How the workflow works
 
 ```mermaid
@@ -86,6 +103,35 @@ The LLM then says whether the passages answer the request and drafts the guidanc
 | `policy_retrieval_error` | What went wrong with the MCP search, otherwise `null` |
 | `disclaimer` | States that the result is advisory |
 
+Output for the request in "Running it", taken from the live test run. Only the first of its 4 policy references is shown.
+
+```json
+{
+  "category": "existing_case_follow_up",
+  "extracted_information": {
+    "concern_description": "a possible conflict of interest",
+    "incident_period": "two weeks ago",
+    "case_reference": null,
+    "submission_period": "two weeks ago",
+    "policy_topic": null
+  },
+  "missing_information": [],
+  "recommended_action": "follow_up_existing_case",
+  "guidance": "If you have already submitted a concern about a possible conflict of interest and have not received an update, you should follow up on the existing case. You can request a status update by contacting the Client Business Unit coordinator. Provide the original case reference number or the approximate date the concern was submitted. The coordinator aims to acknowledge your request within 5 business days and to provide a status update at least every 15 business days while the case is open. Do not submit a new request for the same matter, as this can delay the review process. A new request is appropriate only when the matter is different from the one already reported.",
+  "policy_references": [
+    {
+      "policy_id": "POL-003",
+      "policy_title": "Following Up on an Existing Case",
+      "excerpt": "Adding information to an existing case\nAdditional information, such as new documents or the names of further witnesses, should be sent to the coordinator with the original case reference number or submission date so it can be added to the same case.",
+      "source_filename": "existing_case_follow_up.md"
+    }
+  ],
+  "policy_information_sufficient": true,
+  "policy_retrieval_error": null,
+  "disclaimer": "This recommendation is advisory. It is not a final decision and no action has been taken on any case."
+}
+```
+
 ## Tests
 
 ```
@@ -99,7 +145,7 @@ The default suite scripts the LLM's answers so that results are repeatable. The 
 | --- | --- |
 | Relevant policy retrieval | Section 1: a follow-up, a policy question and a new concern |
 | Missing information | Section 2: each category, an invented case number, an unclear request |
-| Unsupported request | Section 3: no matching policy, insufficient evidence, a false citation |
+| Unsupported request | Section 3: no matching policy, insufficient evidence, a false citation, an invented deadline |
 | MCP failure | Section 4: server cannot start, exits, hangs, tool error, malformed result, missing policies |
 
 Results: [default suite](docs/test-results.txt), 88 passed, and [live tests](docs/live-test-results.txt) with `qwen2.5:3b` on a CPU, 16 passed in about seven minutes. The default suite does not measure how well a model classifies or extracts. The live tests do, and their results file includes the full output for each request.
@@ -116,7 +162,7 @@ Results: [default suite](docs/test-results.txt), 88 passed, and [live tests](doc
 ## Limitations
 
 - The citation check confirms that a cited policy was retrieved. It does not prove that every sentence of the guidance is supported by it. The number check does not cover numbers written as words.
-- Extraction and guidance quality depend on the model. `qwen2.5:3b` was chosen because it runs on a laptop without a GPU. It sometimes repeats the same date for the incident and the submission, and its wording can be loose.
+- Extraction and guidance quality depend on the model. `qwen2.5:3b` was chosen because it runs on an ordinary PC without a GPU. It sometimes repeats the same date for the incident and the submission, and its wording can be loose.
 - The live requests were also used to tune the prompts, so their pass rate is not an unbiased accuracy figure.
 - Keyword search misses synonyms. A question about "presents" will not find the gifts policy.
 - The word lists and prompts are English only.
@@ -127,4 +173,6 @@ Results: [default suite](docs/test-results.txt), 88 passed, and [live tests](doc
 
 ## AI-assistance declaration
 
-I used an AI coding assistant to break down the assignment and to write the code, synthetic policies, tests and this README. The generated work was checked with the automated tests, a linter, and live runs against a local model. The live runs exposed real problems, including a model call without a timeout and prompt examples that the model copied into its answers, which were then fixed.
+I used an AI coding assistant to break down the assignment and to write the code, synthetic policies, tests and this README. It also ran the tests and a linter.
+
+Validation had three parts: the default test suite, live runs against a local model, and a review of the finished project against the assignment with requests chosen to break it. I asked for that review before submitting, and the assistant carried it out. The live runs exposed a model call without a timeout and prompt examples that the model copied into its answers. The review found that ordinary text could be accepted as a date or case number and that an invented deadline would not have been caught. These problems were fixed, with tests for the code changes, and the remaining ones are listed under Limitations.
