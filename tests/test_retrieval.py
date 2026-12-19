@@ -55,3 +55,8 @@ def test_policy_without_an_id_is_an_error(tmp_path):
     (tmp_path / "bad.md").write_text("title: X\n\n## A\ntext", encoding="utf-8")
     with pytest.raises(ValueError, match="bad.md"):
         load_passages(tmp_path)
+
+
+def test_weak_matches_are_dropped_next_to_a_strong_one(index):
+    # The retaliation section also mentions a "new concern" but is not about submitting one.
+    assert {m.policy_id for m in index.search("how to submit a new concern")} == {"POL-002"}

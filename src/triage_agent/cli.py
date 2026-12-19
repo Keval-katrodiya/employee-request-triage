@@ -20,7 +20,11 @@ def load_model():
     """TRIAGE_MODEL has the form provider:model, for example openai:<model name>."""
     name = os.environ.get("TRIAGE_MODEL") or DEFAULT_MODEL
     limit = "num_predict" if name.startswith("ollama:") else "max_tokens"
-    return init_chat_model(name, temperature=0, **{limit: MAX_OUTPUT_TOKENS})
+    try:
+        return init_chat_model(name, temperature=0, **{limit: MAX_OUTPUT_TOKENS})
+    except Exception as exc:  # unknown provider, missing package or missing key
+        reason = str(exc).splitlines()[0]
+        raise LLMError(f"TRIAGE_MODEL={name} could not be loaded: {reason}") from exc
 
 
 async def converse(agent, request: str, ask=input, max_replies: int = 2) -> TriageResult:

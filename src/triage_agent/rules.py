@@ -16,6 +16,22 @@ GENERIC_TERMS = terms(
     "problem question report request situation something submit tell want work workplace"
 )
 
+# Wording that places something in time: "two weeks ago", "4 May", "03/04/2026".
+PERIOD = re.compile(
+    r"""\b(?:
+        today|yesterday|tonight
+        | (?:day|week|weekend|fortnight|month|quarter|year|morning|afternoon|evening|night)s?
+        | (?:mon|tues|wednes|thurs|fri|satur|sun)days?
+        | jan(?:uary)?|feb(?:ruary)?|apr(?:il)?|june?|july?|aug(?:ust)?|sept?(?:ember)?
+        | oct(?:ober)?|nov(?:ember)?|dec(?:ember)?
+        | spring|summer|autumn|winter|q[1-4]
+        | (?:19|20)\d\d | \d{1,2}[/.-]\d{1,2}
+    )\b""",
+    re.IGNORECASE | re.VERBOSE,
+)
+# These months are also ordinary words, so only the capitalised form counts.
+MONTH_WORDS = re.compile(r"\b(?:March|Mar|May)\b")
+
 MISSING_PROMPTS = {
     "concern_description": "a short description of the concern",
     "incident_period": "the approximate date or period when it happened",
@@ -28,6 +44,29 @@ MISSING_PROMPTS = {
         "or ask about a policy"
     ),
 }
+
+
+def is_period(value: str) -> bool:
+    return bool(PERIOD.search(value) or MONTH_WORDS.search(value))
+
+
+def is_case_number(value: str) -> bool:
+    """The reference itself comes last, as in "CBU-1042" or "case 1042"."""
+    *label, reference = value.split()
+    if not re.search(r"\d", reference) or any(is_period(word) for word in label):
+        return False
+    return not re.fullmatch(r"q[1-4]|\d{1,4}[/.-]\d{1,2}(?:[/.-]\d{2,4})?", reference, re.IGNORECASE)
+
+
+def unsupported_numbers(guidance: str, sources: list[str], policy_ids: set[str]) -> set[str]:
+    """Return numbers in the guidance that appear in none of the sources.
+
+    An invented deadline or amount is the most harmful thing the LLM can add.
+    """
+    for policy_id in policy_ids:
+        guidance = guidance.replace(policy_id, "")
+    guidance = re.sub(r"^\s*\d+[.)]\s", "", guidance, flags=re.MULTILINE)  # list numbering
+    return set(re.findall(r"\d+", guidance)) - set(re.findall(r"\d+", " ".join(sources)))
 
 
 def is_specific(value: str | None) -> bool:
@@ -78,8 +117,9 @@ def _close_to(request: str, value: str) -> bool:
 def keep_grounded(request: str, info: ExtractedInfo) -> ExtractedInfo:
     """Drop extracted values that the request does not support.
 
-    Dates and case numbers must appear word for word. Descriptions and topics
-    may be lightly reworded, so most of their words must appear.
+    Dates and case numbers must appear word for word and look like a date or a
+    case number. Descriptions and topics may be lightly reworded, so most of
+    their words must appear.
     """
     kept = {}
     for field, value in info.model_dump(exclude_none=True).items():
@@ -87,8 +127,10 @@ def keep_grounded(request: str, info: ExtractedInfo) -> ExtractedInfo:
             supported = _close_to(request, value)
         else:
             supported = _quoted_from(request, value)
-        if field == "case_reference" and not re.search(r"\d", value):
-            supported = False
+        if field == "case_reference":
+            supported = supported and is_case_number(value)
+        elif field in ("incident_period", "submission_period"):
+            supported = supported and is_period(value)
         if supported:
             kept[field] = value
     return ExtractedInfo(**kept)

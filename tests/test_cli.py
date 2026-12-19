@@ -85,3 +85,10 @@ def test_llm_must_answer_every_extraction_field():
 def test_default_model_has_an_output_limit(monkeypatch):
     monkeypatch.delenv("TRIAGE_MODEL", raising=False)
     assert cli.load_model().num_predict == cli.MAX_OUTPUT_TOKENS
+
+
+@pytest.mark.parametrize("name", ["nonsense", "no-such-provider:model"])
+def test_bad_model_setting_is_a_clear_error(monkeypatch, name):
+    monkeypatch.setenv("TRIAGE_MODEL", name)
+    with pytest.raises(LLMError, match="TRIAGE_MODEL"):
+        cli.load_model()

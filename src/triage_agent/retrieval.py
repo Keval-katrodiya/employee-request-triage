@@ -3,7 +3,8 @@
 Each "## " section is one passage. A passage's score is the share of the query
 it covers, where rare words weigh more than common ones (inverse document
 frequency). The score is between 0 and 1, so one fixed cutoff can separate a
-weak match from a real one. Query words that appear in no policy get the
+weak match from a real one. Passages well behind the best one are dropped too.
+Query words that appear in no policy get the
 highest weight, which pushes questions about unknown topics below the cutoff.
 """
 
@@ -15,6 +16,7 @@ from pathlib import Path
 from triage_agent.schemas import PolicyMatch
 
 MIN_SCORE = 0.4
+RELATIVE_CUTOFF = 0.7  # share of the best score that a passage must reach
 TOP_K = 4
 
 STOPWORDS = frozenset(
@@ -91,6 +93,10 @@ class PolicyIndex:
             score = sum(w for term, w in weights.items() if term in passage.terms) / total
             if score >= MIN_SCORE:
                 scored.append((score, passage))
+        if not scored:
+            return []
+        best = max(score for score, _ in scored)
+        scored = [item for item in scored if item[0] >= best * RELATIVE_CUTOFF]
         # Between equal scores the shorter passage is the more focused one.
         scored.sort(key=lambda item: (-item[0], len(item[1].terms)))
         return [passage.match for _, passage in scored[:top_k]]

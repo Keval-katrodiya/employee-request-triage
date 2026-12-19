@@ -6,120 +6,182 @@ testpaths: tests
 plugins: anyio-4.16.0, langsmith-0.18.0, asyncio-1.5.0, xdist-3.9.0
 asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
 created: 4/4 workers
-4 workers [57 items]
+4 workers [88 items]
 scheduling tests via LoadScheduling
-tests/test_mcp_server.py::test_no_match_is_an_empty_result_and_not_an_error 
-tests/test_cli.py::test_default_model_has_an_output_limit 
-tests/test_cli.py::test_llm_failure_is_raised_as_a_clear_error 
-tests/test_cli.py::test_output_is_valid_json_with_every_required_field 
-[gw0] [  1%] PASSED tests/test_cli.py::test_llm_failure_is_raised_as_a_clear_error 
-tests/test_cli.py::test_reply_to_a_clarification_is_added_to_the_request 
-[gw1] [  3%] PASSED tests/test_cli.py::test_output_is_valid_json_with_every_required_field 
-tests/test_cli.py::test_llm_call_that_never_finishes_is_stopped 
-[gw0] [  5%] PASSED tests/test_cli.py::test_reply_to_a_clarification_is_added_to_the_request 
-tests/test_cli.py::test_conversation_stops_when_the_user_has_nothing_to_add 
-[gw0] [  7%] PASSED tests/test_cli.py::test_conversation_stops_when_the_user_has_nothing_to_add 
-tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[follow up on existing case, no update received-POL-003] 
-[gw0] [  8%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[follow up on existing case, no update received-POL-003] 
 tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[protection from retaliation-POL-004] 
-[gw0] [ 10%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[protection from retaliation-POL-004] 
-tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[accepting a gift from a supplier-POL-005] 
-[gw0] [ 12%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[accepting a gift from a supplier-POL-005] 
-tests/test_retrieval.py::test_match_carries_the_four_required_fields 
-[gw0] [ 14%] PASSED tests/test_retrieval.py::test_match_carries_the_four_required_fields 
-tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[parental leave entitlement] 
-[gw0] [ 15%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[parental leave entitlement] 
-tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[travel expense reimbursement] 
-[gw0] [ 17%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[travel expense reimbursement] 
-tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[laptop replacement] 
-[gw0] [ 19%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[laptop replacement] 
-tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[] 
-[gw0] [ 21%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[] 
-tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[the of and] 
-[gw0] [ 22%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[the of and] 
-tests/test_retrieval.py::test_top_k_limits_results 
-[gw0] [ 24%] PASSED tests/test_retrieval.py::test_top_k_limits_results 
-tests/test_retrieval.py::test_missing_policy_folder_is_an_error 
-[gw0] [ 26%] PASSED tests/test_retrieval.py::test_missing_policy_folder_is_an_error 
-tests/test_retrieval.py::test_policy_without_an_id_is_an_error 
-[gw0] [ 28%] PASSED tests/test_retrieval.py::test_policy_without_an_id_is_an_error 
-tests/test_rules.py::test_new_request_needs_description_and_period 
-[gw0] [ 29%] PASSED tests/test_rules.py::test_new_request_needs_description_and_period 
-tests/test_rules.py::test_follow_up_needs_either_reference_or_submission_period 
-[gw0] [ 31%] PASSED tests/test_rules.py::test_follow_up_needs_either_reference_or_submission_period 
-tests/test_rules.py::test_incident_date_does_not_satisfy_follow_up 
-[gw0] [ 33%] PASSED tests/test_rules.py::test_incident_date_does_not_satisfy_follow_up 
-tests/test_rules.py::test_policy_guidance_needs_a_topic 
-[gw0] [ 35%] PASSED tests/test_rules.py::test_policy_guidance_needs_a_topic 
-tests/test_rules.py::test_generic_wording_does_not_count_as_information[a concern] 
-[gw0] [ 36%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[a concern] 
-tests/test_rules.py::test_generic_wording_does_not_count_as_information[some workplace issue] 
-[gw0] [ 38%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[some workplace issue] 
-tests/test_rules.py::test_generic_wording_does_not_count_as_information[the policy] 
-[gw0] [ 40%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[the policy] 
-tests/test_rules.py::test_generic_wording_does_not_count_as_information[a problem at work] 
-[gw0] [ 42%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[a problem at work] 
-tests/test_rules.py::test_values_the_user_never_wrote_are_dropped 
-[gw0] [ 43%] PASSED tests/test_rules.py::test_values_the_user_never_wrote_are_dropped 
-tests/test_rules.py::test_partial_case_number_is_not_accepted 
-[gw0] [ 45%] PASSED tests/test_rules.py::test_partial_case_number_is_not_accepted 
-tests/test_rules.py::test_light_paraphrase_of_a_description_is_accepted 
-[gw0] [ 47%] PASSED tests/test_rules.py::test_light_paraphrase_of_a_description_is_accepted 
-tests/test_workflow.py::test_follow_up_is_answered_from_the_follow_up_policy 
-[gw1] [ 49%] PASSED tests/test_cli.py::test_llm_call_that_never_finishes_is_stopped 
 tests/test_cli.py::test_llm_must_answer_every_extraction_field 
-[gw1] [ 50%] PASSED tests/test_cli.py::test_llm_must_answer_every_extraction_field 
-tests/test_workflow.py::test_complete_new_concern_is_sent_to_submission 
-[gw2] [ 52%] PASSED tests/test_cli.py::test_default_model_has_an_output_limit 
-tests/test_mcp_server.py::test_server_exposes_only_search_policy 
-[gw3] [ 54%] PASSED tests/test_mcp_server.py::test_no_match_is_an_empty_result_and_not_an_error 
-tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[possible conflicts of interest-POL-001] 
-[gw3] [ 56%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[possible conflicts of interest-POL-001] 
-tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[how to submit a new concern-POL-002] 
-[gw3] [ 57%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[how to submit a new concern-POL-002] 
-tests/test_workflow.py::test_question_itself_is_used_when_the_llm_misreads_the_topic 
-[gw0] [ 59%] PASSED tests/test_workflow.py::test_follow_up_is_answered_from_the_follow_up_policy 
-tests/test_workflow.py::test_policy_question_gets_policy_guidance 
-[gw2] [ 61%] PASSED tests/test_mcp_server.py::test_server_exposes_only_search_policy 
+tests/test_cli.py::test_llm_failure_is_raised_as_a_clear_error 
 tests/test_mcp_server.py::test_search_returns_structured_matches_over_mcp 
-[gw1] [ 63%] PASSED tests/test_workflow.py::test_complete_new_concern_is_sent_to_submission 
-tests/test_workflow.py::test_policy_behind_the_recommended_action_is_always_referenced 
-[gw0] [ 64%] PASSED tests/test_workflow.py::test_policy_question_gets_policy_guidance 
-tests/test_workflow.py::test_missing_information_stops_before_the_search[I submitted a concern and want an update.-existing_case_follow_up-extracted1-missing1] 
-[gw3] [ 66%] PASSED tests/test_workflow.py::test_question_itself_is_used_when_the_llm_misreads_the_topic 
-tests/test_workflow.py::test_missing_information_stops_before_the_search[I have a concern about a possible conflict of interest and want to know how to report it-new_request-extracted0-missing0] 
-[gw0] [ 68%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[I submitted a concern and want an update.-existing_case_follow_up-extracted1-missing1] 
-tests/test_workflow.py::test_invented_case_number_still_counts_as_missing 
-[gw3] [ 70%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[I have a concern about a possible conflict of interest and want to know how to report it-new_request-extracted0-missing0] 
-[gw0] [ 71%] PASSED tests/test_workflow.py::test_invented_case_number_still_counts_as_missing 
-tests/test_workflow.py::test_unclear_request_asks_for_clarification_without_searching 
-tests/test_workflow.py::test_blank_request_is_unclear_and_needs_no_llm 
-[gw3] [ 73%] PASSED tests/test_workflow.py::test_unclear_request_asks_for_clarification_without_searching 
-tests/test_workflow.py::test_topic_outside_the_policies_is_reported_as_unsupported 
-[gw0] [ 75%] PASSED tests/test_workflow.py::test_blank_request_is_unclear_and_needs_no_llm 
-tests/test_workflow.py::test_retrieved_but_insufficient_evidence_gives_no_guidance 
-[gw2] [ 77%] PASSED tests/test_mcp_server.py::test_search_returns_structured_matches_over_mcp 
+[gw1] [  1%] PASSED tests/test_cli.py::test_llm_must_answer_every_extraction_field 
+[gw3] [  2%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[protection from retaliation-POL-004] 
+tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[accepting a gift from a supplier-POL-005] 
+tests/test_cli.py::test_default_model_has_an_output_limit 
+[gw3] [  3%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[accepting a gift from a supplier-POL-005] 
+tests/test_retrieval.py::test_match_carries_the_four_required_fields 
+[gw3] [  4%] PASSED tests/test_retrieval.py::test_match_carries_the_four_required_fields 
+tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[parental leave entitlement] 
+[gw3] [  5%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[parental leave entitlement] 
+tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[travel expense reimbursement] 
+[gw3] [  6%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[travel expense reimbursement] 
+tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[laptop replacement] 
+[gw3] [  7%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[laptop replacement] 
+tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[] 
+[gw3] [  9%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[] 
+tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[the of and] 
+[gw3] [ 10%] PASSED tests/test_retrieval.py::test_unrelated_or_empty_query_returns_nothing[the of and] 
+tests/test_retrieval.py::test_top_k_limits_results 
+[gw0] [ 11%] PASSED tests/test_cli.py::test_llm_failure_is_raised_as_a_clear_error 
+[gw3] [ 12%] PASSED tests/test_retrieval.py::test_top_k_limits_results 
+tests/test_retrieval.py::test_missing_policy_folder_is_an_error 
+tests/test_cli.py::test_reply_to_a_clarification_is_added_to_the_request 
+[gw3] [ 13%] PASSED tests/test_retrieval.py::test_missing_policy_folder_is_an_error 
+tests/test_retrieval.py::test_policy_without_an_id_is_an_error 
+[gw3] [ 14%] PASSED tests/test_retrieval.py::test_policy_without_an_id_is_an_error 
+tests/test_retrieval.py::test_weak_matches_are_dropped_next_to_a_strong_one 
+[gw3] [ 15%] PASSED tests/test_retrieval.py::test_weak_matches_are_dropped_next_to_a_strong_one 
+tests/test_rules.py::test_new_request_needs_description_and_period 
+[gw3] [ 17%] PASSED tests/test_rules.py::test_new_request_needs_description_and_period 
+tests/test_rules.py::test_follow_up_needs_either_reference_or_submission_period 
+[gw3] [ 18%] PASSED tests/test_rules.py::test_follow_up_needs_either_reference_or_submission_period 
+tests/test_rules.py::test_incident_date_does_not_satisfy_follow_up 
+[gw3] [ 19%] PASSED tests/test_rules.py::test_incident_date_does_not_satisfy_follow_up 
+tests/test_rules.py::test_policy_guidance_needs_a_topic 
+[gw3] [ 20%] PASSED tests/test_rules.py::test_policy_guidance_needs_a_topic 
+tests/test_rules.py::test_generic_wording_does_not_count_as_information[a concern] 
+[gw3] [ 21%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[a concern] 
+[gw0] [ 22%] PASSED tests/test_cli.py::test_reply_to_a_clarification_is_added_to_the_request 
+tests/test_rules.py::test_generic_wording_does_not_count_as_information[some workplace issue] 
+[gw3] [ 23%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[some workplace issue] 
+tests/test_rules.py::test_generic_wording_does_not_count_as_information[the policy] 
+[gw3] [ 25%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[the policy] 
+tests/test_rules.py::test_generic_wording_does_not_count_as_information[a problem at work] 
+tests/test_cli.py::test_conversation_stops_when_the_user_has_nothing_to_add 
+[gw3] [ 26%] PASSED tests/test_rules.py::test_generic_wording_does_not_count_as_information[a problem at work] 
+tests/test_rules.py::test_values_the_user_never_wrote_are_dropped 
+[gw3] [ 27%] PASSED tests/test_rules.py::test_values_the_user_never_wrote_are_dropped 
+tests/test_rules.py::test_partial_case_number_is_not_accepted 
+[gw3] [ 28%] PASSED tests/test_rules.py::test_partial_case_number_is_not_accepted 
+tests/test_rules.py::test_light_paraphrase_of_a_description_is_accepted 
+[gw3] [ 29%] PASSED tests/test_rules.py::test_light_paraphrase_of_a_description_is_accepted 
+tests/test_rules.py::test_dates_and_periods_are_accepted[two weeks ago] 
+[gw3] [ 30%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[two weeks ago] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[Last week] 
+[gw3] [ 31%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[Last week] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[on 4 May] 
+[gw0] [ 32%] PASSED tests/test_cli.py::test_conversation_stops_when_the_user_has_nothing_to_add 
+[gw3] [ 34%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[on 4 May] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[in May] 
+[gw3] [ 35%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[in May] 
+tests/test_cli.py::test_output_is_valid_json_with_every_required_field 
+tests/test_rules.py::test_dates_and_periods_are_accepted[yesterday] 
+[gw3] [ 36%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[yesterday] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[early October] 
+[gw3] [ 37%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[early October] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[2026-03-04] 
+[gw3] [ 38%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[2026-03-04] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[03/04/2026] 
+[gw3] [ 39%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[03/04/2026] 
+tests/test_rules.py::test_dates_and_periods_are_accepted[Q3] 
+[gw3] [ 40%] PASSED tests/test_rules.py::test_dates_and_periods_are_accepted[Q3] 
+tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[received an update] 
+[gw0] [ 42%] PASSED tests/test_cli.py::test_output_is_valid_json_with_every_required_field 
+[gw3] [ 43%] PASSED tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[received an update] 
+tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[recently] 
+[gw3] [ 44%] PASSED tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[recently] 
+tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[at some point] 
+[gw3] [ 45%] PASSED tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[at some point] 
+tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[I may have] 
+tests/test_cli.py::test_llm_call_that_never_finishes_is_stopped 
+[gw3] [ 46%] PASSED tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[I may have] 
+tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[a decision] 
+[gw3] [ 47%] PASSED tests/test_rules.py::test_text_that_is_not_a_time_is_not_accepted_as_a_period[a decision] 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[2 documents] 
+[gw3] [ 48%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[2 documents] 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[2 weeks ago] 
+[gw3] [ 50%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[2 weeks ago] 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[Q3] 
+[gw3] [ 51%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[Q3] 
+tests/test_rules.py::test_case_numbers_are_accepted[CBU-1042] 
+[gw3] [ 52%] PASSED tests/test_rules.py::test_case_numbers_are_accepted[CBU-1042] 
+tests/test_rules.py::test_case_numbers_are_accepted[case 1042] 
+[gw3] [ 53%] PASSED tests/test_rules.py::test_case_numbers_are_accepted[case 1042] 
+tests/test_rules.py::test_case_numbers_are_accepted[#1042] 
+[gw3] [ 54%] PASSED tests/test_rules.py::test_case_numbers_are_accepted[#1042] 
+tests/test_rules.py::test_case_numbers_are_accepted[HR/2026/17] 
+[gw3] [ 55%] PASSED tests/test_rules.py::test_case_numbers_are_accepted[HR/2026/17] 
+tests/test_rules.py::test_case_numbers_are_accepted[CBU-2026-15] 
+[gw3] [ 56%] PASSED tests/test_rules.py::test_case_numbers_are_accepted[CBU-2026-15] 
+tests/test_rules.py::test_numbers_that_the_sources_do_not_contain_are_found 
+[gw3] [ 57%] PASSED tests/test_rules.py::test_numbers_that_the_sources_do_not_contain_are_found 
+tests/test_workflow.py::test_follow_up_is_answered_from_the_follow_up_policy 
+[gw0] [ 59%] PASSED tests/test_cli.py::test_llm_call_that_never_finishes_is_stopped 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[4 May] 
+[gw0] [ 60%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[4 May] 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[May 2026] 
+[gw0] [ 61%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[May 2026] 
+tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[03/04/2026] 
+[gw0] [ 62%] PASSED tests/test_rules.py::test_quantities_and_dates_are_not_case_numbers[03/04/2026] 
+tests/test_workflow.py::test_complete_new_concern_is_sent_to_submission 
+[gw1] [ 63%] PASSED tests/test_cli.py::test_default_model_has_an_output_limit 
+tests/test_cli.py::test_bad_model_setting_is_a_clear_error[nonsense] 
+[gw1] [ 64%] PASSED tests/test_cli.py::test_bad_model_setting_is_a_clear_error[nonsense] 
+tests/test_cli.py::test_bad_model_setting_is_a_clear_error[no-such-provider:model] 
+[gw1] [ 65%] PASSED tests/test_cli.py::test_bad_model_setting_is_a_clear_error[no-such-provider:model] 
+tests/test_mcp_server.py::test_server_exposes_only_search_policy 
+[gw2] [ 67%] PASSED tests/test_mcp_server.py::test_search_returns_structured_matches_over_mcp 
+tests/test_mcp_server.py::test_no_match_is_an_empty_result_and_not_an_error 
+[gw1] [ 68%] PASSED tests/test_mcp_server.py::test_server_exposes_only_search_policy 
+tests/test_workflow.py::test_question_itself_is_used_when_the_llm_misreads_the_topic 
+[gw3] [ 69%] PASSED tests/test_workflow.py::test_follow_up_is_answered_from_the_follow_up_policy 
+tests/test_workflow.py::test_policy_question_gets_policy_guidance 
+[gw2] [ 70%] PASSED tests/test_mcp_server.py::test_no_match_is_an_empty_result_and_not_an_error 
+tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[possible conflicts of interest-POL-001] 
+[gw2] [ 71%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[possible conflicts of interest-POL-001] 
+tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[how to submit a new concern-POL-002] 
+[gw2] [ 72%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[how to submit a new concern-POL-002] 
+tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[follow up on existing case, no update received-POL-003] 
+[gw2] [ 73%] PASSED tests/test_retrieval.py::test_best_match_comes_from_the_expected_policy[follow up on existing case, no update received-POL-003] 
 tests/test_workflow.py::test_missing_information_stops_before_the_search[What does the policy say?-policy_guidance-extracted2-missing2] 
-[gw2] [ 78%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[What does the policy say?-policy_guidance-extracted2-missing2] 
-tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[cannot-start] 
-[gw2] [ 80%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[cannot-start] 
-tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[exits-at-once] 
-[gw2] [ 82%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[exits-at-once] 
-tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[never-answers] 
-[gw3] [ 84%] PASSED tests/test_workflow.py::test_topic_outside_the_policies_is_reported_as_unsupported 
-tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited0] 
-[gw0] [ 85%] PASSED tests/test_workflow.py::test_retrieved_but_insufficient_evidence_gives_no_guidance 
-tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited1] 
-[gw1] [ 87%] PASSED tests/test_workflow.py::test_policy_behind_the_recommended_action_is_always_referenced 
+[gw2] [ 75%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[What does the policy say?-policy_guidance-extracted2-missing2] 
 tests/test_workflow.py::test_missing_information_stops_before_the_search[Please explain the rules at work.-policy_guidance-extracted3-missing3] 
-[gw1] [ 89%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[Please explain the rules at work.-policy_guidance-extracted3-missing3] 
-[gw3] [ 91%] PASSED tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited0] 
+[gw2] [ 76%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[Please explain the rules at work.-policy_guidance-extracted3-missing3] 
+tests/test_workflow.py::test_invented_case_number_still_counts_as_missing 
+[gw2] [ 77%] PASSED tests/test_workflow.py::test_invented_case_number_still_counts_as_missing 
+[gw1] [ 78%] PASSED tests/test_workflow.py::test_question_itself_is_used_when_the_llm_misreads_the_topic 
+tests/test_workflow.py::test_unclear_request_asks_for_clarification_without_searching 
+[gw3] [ 79%] PASSED tests/test_workflow.py::test_policy_question_gets_policy_guidance 
+tests/test_workflow.py::test_missing_information_stops_before_the_search[I have a concern about a possible conflict of interest and want to know how to report it-new_request-extracted0-missing0] 
+tests/test_workflow.py::test_missing_information_stops_before_the_search[I submitted a concern and want an update.-existing_case_follow_up-extracted1-missing1] 
+[gw2] [ 80%] PASSED tests/test_workflow.py::test_unclear_request_asks_for_clarification_without_searching 
+tests/test_workflow.py::test_blank_request_is_unclear_and_needs_no_llm 
+[gw1] [ 81%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[I have a concern about a possible conflict of interest and want to know how to report it-new_request-extracted0-missing0] 
+[gw3] [ 82%] PASSED tests/test_workflow.py::test_missing_information_stops_before_the_search[I submitted a concern and want an update.-existing_case_follow_up-extracted1-missing1] 
+tests/test_workflow.py::test_topic_outside_the_policies_is_reported_as_unsupported 
+tests/test_workflow.py::test_retrieved_but_insufficient_evidence_gives_no_guidance 
+[gw2] [ 84%] PASSED tests/test_workflow.py::test_blank_request_is_unclear_and_needs_no_llm 
+tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited0] 
+[gw0] [ 85%] PASSED tests/test_workflow.py::test_complete_new_concern_is_sent_to_submission 
+tests/test_workflow.py::test_policy_behind_the_recommended_action_is_always_referenced 
+[gw1] [ 86%] PASSED tests/test_workflow.py::test_topic_outside_the_policies_is_reported_as_unsupported 
+[gw3] [ 87%] PASSED tests/test_workflow.py::test_retrieved_but_insufficient_evidence_gives_no_guidance 
+tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited1] 
+tests/test_workflow.py::test_guidance_with_an_invented_deadline_is_rejected 
+[gw2] [ 88%] PASSED tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited0] 
+tests/test_workflow.py::test_uncited_policy_is_not_added_when_no_procedure_was_found 
+[gw0] [ 89%] PASSED tests/test_workflow.py::test_policy_behind_the_recommended_action_is_always_referenced 
+tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[cannot-start] 
+[gw1] [ 90%] PASSED tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited1] 
+tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[exits-at-once] 
+[gw3] [ 92%] PASSED tests/test_workflow.py::test_guidance_with_an_invented_deadline_is_rejected 
+[gw0] [ 93%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[cannot-start] 
+tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[never-answers] 
 tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[malformed-result] 
-[gw0] [ 92%] PASSED tests/test_workflow.py::test_guidance_without_a_real_citation_is_rejected[cited1] 
-tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[policies-missing] 
-[gw2] [ 94%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[never-answers] 
+[gw2] [ 94%] PASSED tests/test_workflow.py::test_uncited_policy_is_not_added_when_no_procedure_was_found 
+[gw1] [ 95%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[exits-at-once] 
 tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[tool-raises] 
-[gw3] [ 96%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[malformed-result] 
-[gw0] [ 98%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[policies-missing] 
-[gw2] [100%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[tool-raises] 
-============================= 57 passed in 22.13s =============================
+tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[policies-missing] 
+[gw0] [ 96%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[malformed-result] 
+[gw2] [ 97%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[tool-raises] 
+[gw1] [ 98%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[policies-missing] 
+[gw3] [100%] PASSED tests/test_workflow.py::test_mcp_failure_is_reported_and_no_guidance_is_given[never-answers] 
+============================= 88 passed in 19.41s =============================

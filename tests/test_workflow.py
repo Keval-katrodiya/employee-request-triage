@@ -198,6 +198,34 @@ async def test_guidance_without_a_real_citation_is_rejected(run_triage, cited):
     assert "Made up" not in result.guidance
 
 
+async def test_guidance_with_an_invented_deadline_is_rejected(run_triage):
+    result = await run_triage(
+        FOLLOW_UP,
+        Category.FOLLOW_UP,
+        FOLLOW_UP_INFO,
+        EvidenceAssessment(
+            sufficient=True, guidance="You will hear back within 30 days.", cited_policy_ids=["POL-003"]
+        ),
+    )
+    assert result.policy_information_sufficient is False
+    assert "30" not in result.guidance
+
+
+async def test_uncited_policy_is_not_added_when_no_procedure_was_found(run_triage, policy_client):
+    class SubjectOnly:
+        async def search(self, query):
+            return [] if query.startswith("how to submit") else await policy_client.search(query)
+
+    result = await run_triage(
+        "Last week my colleague had a conflict of interest and then faced retaliation.",
+        Category.NEW_REQUEST,
+        ExtractedInfo(concern_description="conflict of interest", incident_period="Last week"),
+        EvidenceAssessment(sufficient=True, guidance="Report it.", cited_policy_ids=["POL-001"]),
+        client=SubjectOnly(),
+    )
+    assert result.policy_information_sufficient is False
+
+
 # 4. MCP failure
 
 

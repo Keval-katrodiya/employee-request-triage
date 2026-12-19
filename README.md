@@ -47,7 +47,7 @@ The LLM gets the four category definitions with the assignment's examples and mu
 
 A second LLM call, with one worked example for the category, fills in `ExtractedInfo`: concern description, incident period, case reference, submission period and policy topic. `rules.py` then compares each value with the original text:
 
-- Dates, periods and case numbers must appear in the request word for word. A case number must also contain a digit.
+- Dates, periods and case numbers must appear in the request word for word. They must also look right: "recently" or "received an update" is not a period, and "2 documents" is not a case number.
 - Descriptions and topics may be lightly reworded, but at least 60% of their meaningful words must appear in the request.
 
 A value that fails is dropped, so an invented case number is treated as missing.
@@ -66,11 +66,11 @@ Wording such as "a concern" or "a workplace issue" does not count as a descripti
 
 ### Policy search
 
-`mcp_server.py` exposes one tool, `search_policy`, over stdio. Each `##` section of a policy is one passage. A passage is scored by how much of the query it covers, with rare words counting for more, and anything under 0.4 is discarded. If nothing is left, the tool returns an empty list with the message "No relevant policy found."
+`mcp_server.py` exposes one tool, `search_policy`, over stdio. Each `##` section of a policy is one passage. A passage is scored by how much of the query it covers, with rare words counting for more, and anything under 0.4, or well behind the best match, is discarded. If nothing is left, the tool returns an empty list with the message "No relevant policy found."
 
 For new requests and follow-ups the agent searches for the procedure as well as the subject, so there can be two tool calls.
 
-The LLM then says whether the passages answer the request and drafts the guidance. The draft is used only if it cites at least one policy that the tool returned. The excerpts in the output come from the tool, not from the LLM. For new requests and follow-ups, the policy behind the recommended action is always listed, even if the LLM did not cite it.
+The LLM then says whether the passages answer the request and drafts the guidance. The draft is used only if it cites at least one policy that the tool returned and contains no number that is missing from both the request and the passages. This catches invented deadlines and amounts. The excerpts in the output come from the tool, not from the LLM. For new requests and follow-ups, the policy behind the recommended action is always listed, even if the LLM did not cite it. If no such policy is found, the action is not recommended.
 
 ## Output
 
@@ -90,7 +90,7 @@ The LLM then says whether the passages answer the request and drafts the guidanc
 
 ```
 pytest -n 4        # default suite, no LLM needed
-pytest -m live     # 12 requests against the configured LLM
+pytest -m live     # 16 requests against the configured LLM
 ```
 
 The default suite scripts the LLM's answers so that results are repeatable. The MCP server in these tests is real and runs as a subprocess.
@@ -102,7 +102,7 @@ The default suite scripts the LLM's answers so that results are repeatable. The 
 | Unsupported request | Section 3: no matching policy, insufficient evidence, a false citation |
 | MCP failure | Section 4: server cannot start, exits, hangs, tool error, malformed result, missing policies |
 
-Results: [default suite](docs/test-results.txt), 57 passed, and [live tests](docs/live-test-results.txt) with `qwen2.5:3b` on a CPU, 12 passed in about six minutes. The default suite does not measure how well a model classifies or extracts. The live tests do, and their results file includes the full output for each request.
+Results: [default suite](docs/test-results.txt), 88 passed, and [live tests](docs/live-test-results.txt) with `qwen2.5:3b` on a CPU, 16 passed in about seven minutes. The default suite does not measure how well a model classifies or extracts. The live tests do, and their results file includes the full output for each request.
 
 ## Decisions and assumptions
 
@@ -115,13 +115,14 @@ Results: [default suite](docs/test-results.txt), 57 passed, and [live tests](doc
 
 ## Limitations
 
-- The citation check confirms that a cited policy was retrieved. It does not prove that every sentence of the guidance is supported by it.
+- The citation check confirms that a cited policy was retrieved. It does not prove that every sentence of the guidance is supported by it. The number check does not cover numbers written as words.
 - Extraction and guidance quality depend on the model. `qwen2.5:3b` was chosen because it runs on a laptop without a GPU. It sometimes repeats the same date for the incident and the submission, and its wording can be loose.
 - The live requests were also used to tune the prompts, so their pass rate is not an unbiased accuracy figure.
 - Keyword search misses synonyms. A question about "presents" will not find the gifts policy.
 - The word lists and prompts are English only.
 - Dates are kept as written and are not converted or checked for plausibility.
-- A vague period such as "recently" is accepted if the LLM extracts it.
+- A request gets one category. "I raised a concern last month and have since been excluded from meetings" is treated as a follow-up, and the possible retaliation is not raised as a separate matter.
+- The local model does not judge well whether a new concern is in scope. A broken coffee machine is directed to the intake form.
 - The server process is started for every search, which costs a second or two each time.
 
 ## AI-assistance declaration

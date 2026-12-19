@@ -19,6 +19,7 @@ from triage_agent.rules import (
     is_specific,
     keep_grounded,
     question_as_topic,
+    unsupported_numbers,
 )
 from triage_agent.schemas import (
     Action,
@@ -39,7 +40,7 @@ ACTIONS = {
 # The procedure that applies to a category whatever the concern is about.
 PROCEDURE_QUERIES = {
     Category.NEW_REQUEST: "how to submit a new concern",
-    Category.FOLLOW_UP: "follow up on existing case status update",
+    Category.FOLLOW_UP: "follow up on existing case status update or additional information",
 }
 
 
@@ -53,6 +54,7 @@ class State(TypedDict, total=False):
     extracted: ExtractedInfo
     missing: list[str]
     matches: list[PolicyMatch]
+    procedure_policy: str | None
     error: str | None
     assessment: EvidenceAssessment | None
     result: TriageResult
@@ -174,17 +176,23 @@ class TriageAgent:
 
     async def _search_policy(self, state: State) -> State:
         matches: list[PolicyMatch] = []
+        procedure_policy = None
         try:
             for query in policy_queries(state["category"], state["extracted"]):
-                matches += [m for m in await self._policies.search(query) if m not in matches]
+                found = await self._policies.search(query)
+                if found and query == PROCEDURE_QUERIES.get(state["category"]):
+                    procedure_policy = found[0].policy_id
+                matches += [m for m in found if m not in matches]
         except PolicySearchError as exc:
-            return {"matches": [], "error": str(exc)}
-        return {"matches": matches, "error": None}
+            return {"matches": [], "procedure_policy": None, "error": str(exc)}
+        return {"matches": matches, "procedure_policy": procedure_policy, "error": None}
 
     async def _evaluate_evidence(self, state: State) -> State:
-        """Ask the LLM to judge the evidence, then verify what it cites."""
+        """Ask the LLM to judge the evidence, then verify its answer."""
         matches = state["matches"]
-        if not matches:
+        # "Submit" and "follow up" need a policy that describes how to do so.
+        unsupported_action = state["category"] in PROCEDURE_QUERIES and not state["procedure_policy"]
+        if not matches or unsupported_action:
             return {"assessment": None}
         passages = "\n\n".join(f"[{m.policy_id}] {m.policy_title}\n{m.excerpt}" for m in matches)
         system = prompts.ASSESS.format(
@@ -198,8 +206,10 @@ class TriageAgent:
             system,
             f"Request:\n{state['request']}\n\nPolicy passages:\n{passages}",
         )
-        cited = set(answer.cited_policy_ids) & {m.policy_id for m in matches}
-        usable = answer.sufficient and answer.guidance.strip() and cited
+        policy_ids = {m.policy_id for m in matches}
+        invented = unsupported_numbers(answer.guidance, [state["request"], passages], policy_ids)
+        cited = policy_ids & set(answer.cited_policy_ids)
+        usable = answer.sufficient and answer.guidance.strip() and cited and not invented
         return {"assessment": answer if usable else None}
 
     def _recommend(self, state: State) -> State:
@@ -207,11 +217,8 @@ class TriageAgent:
         if assessment:
             action = ACTIONS[state["category"]]
             guidance = assessment.guidance.strip()
-            cited = set(assessment.cited_policy_ids)
-            if state["category"] in PROCEDURE_QUERIES:
-                # The procedure is searched first, so the first match is the
-                # policy that the recommended action itself rests on.
-                cited.add(state["matches"][0].policy_id)
+            # The policy that the action itself rests on is always listed.
+            cited = {*assessment.cited_policy_ids, state["procedure_policy"]}
             references = [m for m in state["matches"] if m.policy_id in cited]
         else:
             action = Action.REQUEST_INFORMATION
